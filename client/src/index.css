@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+
+    /* ── Cleanny brand (from brand sheet) ─────────────────────
+       Primary:  #059467  →  hsl(162 93% 30%)
+       Light:    #6DC595  →  hsl(145 41% 60%)
+       Charcoal: #58595B  →  hsl(240 1% 35%)
+       ────────────────────────────────────────────────────── */
+    --background: 0 0% 97%;            /* near-white page bg   */
+    --foreground: 240 2% 20%;          /* charcoal text        */
+
+    --card: 0 0% 100%;                 /* pure white cards     */
+    --card-foreground: 240 2% 20%;
+    --card-border: 162 20% 88%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 2% 20%;
+    --popover-border: 162 20% 88%;
+
+    --primary: 162 93% 30%;            /* #059467 Cleanny green */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 162 10% 94%;
+    --secondary-foreground: 162 93% 25%;
+
+    --muted: 162 8% 93%;
+    --muted-foreground: 240 2% 48%;
+
+    --accent: 145 41% 60%;             /* #6DC595 light green  */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 162 12% 88%;
+    --input: 162 10% 86%;
+    --ring: 162 93% 30%;
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 240 2% 20%;
+    --sidebar-border: 162 12% 88%;
+    --sidebar-primary: 162 93% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 162 8% 93%;
+    --sidebar-accent-foreground: 240 2% 20%;
+    --sidebar-ring: 162 93% 30%;
+
+    --radius: 0.75rem;
+
+    --button-outline: rgba(0,0,0,.08);
+    --badge-outline: rgba(0,0,0,.05);
+    --opaque-button-border-intensity: -8;
+    --elevate-1: rgba(0,0,0,.03);
+    --elevate-2: rgba(0,0,0,.07);
+
+    --shadow-2xs: 0 1px 2px hsl(162 40% 15% / .04);
+    --shadow-xs:  0 2px 4px hsl(162 40% 15% / .06);
+    --shadow-sm:  0 2px 4px hsl(162 40% 15% / .07), 0 1px 2px -1px hsl(162 40% 15% / .04);
+    --shadow:     0 4px 12px hsl(162 40% 15% / .08), 0 2px 4px -2px hsl(162 40% 15% / .04);
+    --shadow-md:  0 8px 20px hsl(162 40% 15% / .10), 0 4px 6px -4px hsl(162 40% 15% / .04);
+    --shadow-lg:  0 16px 32px hsl(162 40% 15% / .12);
+    --shadow-xl:  0 24px 48px hsl(162 40% 15% / .14);
+    --shadow-2xl: 0 32px 64px hsl(162 40% 15% / .16);
+    --tracking-normal: 0em;
+    --spacing: 0.25rem;
+
+    --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+    --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+    --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+    --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+    --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+    --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+    --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  }
+
+  .dark {
+    --opaque-button-border-intensity: 9;
+    --elevate-1: rgba(255,255,255,.04);
+    --elevate-2: rgba(255,255,255,.09);
+
+    --background: 162 20% 8%;
+    --foreground: 145 15% 92%;
+    --card: 162 18% 11%;
+    --card-foreground: 145 15% 92%;
+    --card-border: 162 15% 18%;
+    --popover: 162 18% 10%;
+    --popover-foreground: 145 15% 92%;
+    --popover-border: 162 15% 18%;
+    --primary: 162 70% 42%;
+    --primary-foreground: 162 50% 6%;
+    --secondary: 162 12% 22%;
+    --secondary-foreground: 145 15% 92%;
+    --muted: 162 12% 16%;
+    --muted-foreground: 162 8% 55%;
+    --accent: 145 41% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 162 15% 18%;
+    --input: 162 15% 20%;
+    --ring: 162 70% 42%;
+    --sidebar: 162 18% 9%;
+    --sidebar-foreground: 145 15% 92%;
+    --sidebar-border: 162 15% 18%;
+    --sidebar-primary: 162 70% 42%;
+    --sidebar-primary-foreground: 162 50% 6%;
+    --sidebar-accent: 162 12% 18%;
+    --sidebar-accent-foreground: 145 15% 92%;
+    --sidebar-ring: 162 70% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+    /* Remove 300ms tap delay on mobile */
+    touch-action: manipulation;
+  }
+
+  html {
+    /* Prevent iOS text size adjustment after orientation change */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    /* Prevent overscroll/bounce on iOS */
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    /* Prevent text selection on interactive elements (native feel) */
+    -webkit-user-select: none;
+    user-select: none;
+    /* Smooth font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Ensure full viewport height including notches */
+    min-height: 100dvh;
+  }
+
+  /* Allow text selection only in form inputs */
+  input, textarea, [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Faster tap feedback on buttons */
+  button, a, [role="button"] {
+    cursor: pointer;
+    transition: opacity 0.1s ease, transform 0.1s ease;
+  }
+  button:active, a:active, [role="button"]:active {
+    opacity: 0.85;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+    color: hsl(240 2% 20%);
+  }
+
+  /* Smooth page-level scrolling */
+  :root { scroll-behavior: smooth; }
+}
+
+@layer utilities {
+  .safe-top    { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* accounts for the fixed bottom nav bar + safe area */
+  .app-content { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* subtle hover/active elevation */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate) { position: relative; z-index: 0; }
+
+  .hover-elevate::after,
+  .active-elevate::after {
+    content: ""; pointer-events: none;
+    position: absolute; inset: 0; border-radius: inherit; z-index: 999;
+  }
+  .hover-elevate:hover::after { background: var(--elevate-1); }
+  .active-elevate:active::after { background: var(--elevate-2); }
+
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+  /* Page slide-in transitions for native feel */
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .page-enter { animation: slide-up 0.22s ease-out both; }
+}

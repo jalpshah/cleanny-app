@@ -1,0 +1,45 @@
+{
+  "name": "Cleanny – Home Cleaning",
+  "short_name": "Cleanny",
+  "description": "Book trusted, vetted home cleaners online. Weekly, fortnightly or one-off.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0faf5",
+  "theme_color": "#059467",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book a clean",
+      "url": "/book",
+      "icons": [{ "src": "/logo-192.png", "sizes": "192x192" }],
+      "description": "Book a cleaning session"
+    },
+    {
+      "name": "My bookings",
+      "url": "/dashboard",
+      "icons": [{ "src": "/logo-192.png", "sizes": "192x192" }],
+      "description": "View your bookings"
+    }
+  ]
+}

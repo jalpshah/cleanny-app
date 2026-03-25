@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Xv_7rGYjAf7wpxoK_IyPM"
+uri = "file://ANDROID_BUILD.md"
+type = "text"
+title = "Android Studio Build Guide"
